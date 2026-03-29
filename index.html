@@ -198,7 +198,11 @@
       background: rgba(120,255,140,.05);
       border: 1px solid rgba(120,255,140,.12);
       border-radius: 18px;
-      padding: 18px;
+      padding: 16px;
+      min-height: 112px;
+      display: flex;
+      flex-direction: column;
+      justify-content: flex-start;
     }
 
     .num {
@@ -208,14 +212,16 @@
       letter-spacing: -.03em;
       line-height: 1;
       margin-bottom: 8px;
+      word-break: break-word;
     }
 
     .label {
-      font-size: 13px;
+      font-size: 12px;
       color: var(--muted);
       text-transform: uppercase;
-      letter-spacing: .08em;
-      line-height: 1.4;
+      letter-spacing: .06em;
+      line-height: 1.32;
+      word-break: break-word;
     }
 
     ul.clean {
@@ -318,11 +324,12 @@
     }
 
     .price-card {
-      padding: 24px;
+      padding: 22px;
       border-radius: 24px;
       background: linear-gradient(180deg, rgba(10,17,10,.95), rgba(8,13,8,.95));
       border: 1px solid rgba(120,255,140,.15);
       box-shadow: var(--shadow);
+      min-height: 100%;
     }
 
     .price-card.featured {
@@ -340,10 +347,12 @@
     }
 
     .price-sum {
-      font-size: 38px;
+      font-size: 34px;
       font-weight: 800;
       letter-spacing: -.04em;
       margin-bottom: 10px;
+      line-height: 1.05;
+      word-break: break-word;
     }
 
     .footer {
@@ -406,6 +415,30 @@
 
     .stack { display: grid; gap: 16px; }
 
+    @media (max-width: 1280px) {
+      .stat-grid {
+        gap: 12px;
+      }
+
+      .stat {
+        min-height: 104px;
+        padding: 14px;
+      }
+
+      .label {
+        font-size: 11px;
+        line-height: 1.28;
+      }
+
+      .price-card {
+        padding: 18px;
+      }
+
+      .price-sum {
+        font-size: 30px;
+      }
+    }
+
     @media (max-width: 1100px) {
       .slide { padding: 38px 28px 88px; overflow-y: auto; }
       .hero, .two-col, .three-col, .cards, .price, .table { grid-template-columns: 1fr; }
@@ -432,7 +465,7 @@
               <div class="stat"><div class="num">3</div><div class="label">проекта в действующем контуре группы</div></div>
               <div class="stat"><div class="num">90</div><div class="label">дней пилота для настройки и замера эффективности</div></div>
               <div class="stat"><div class="num">2</div><div class="label">проекта рекомендуем подключить на старте</div></div>
-              <div class="stat"><div class="num">1</div><div class="label">центр управления продажами по всем входящим обращениям</div></div>
+              <div class="stat"><div class="num">1</div><div class="label">единый центр управления продажами и всеми входящими обращениями</div></div>
             </div>
           </div>
           <div class="stack">
@@ -741,10 +774,10 @@
               </ul>
             </div>
           </div>
-          <div class="panel" style="margin-top:18px;">
+          <div class="panel" style="margin-top:18px; padding:22px;">
             <div class="eyebrow">Рекомендуемый сценарий</div>
-            <h2>Пилот на 2 объектах, срок пилота 3 месяца, договор 6 месяцев.</h2>
-            <p class="lead">Модель оплаты сбалансирована: у заказчика предсказуемая инфраструктурная часть, у исполнителя — достаточная мотивация на результат с учетом штата, управления и операционной нагрузки.</p>
+            <h2 style="font-size:clamp(24px, 2.2vw, 34px); line-height:1.12;">Пилот на 2 объектах, срок пилота 3 месяца, договор 6 месяцев.</h2>
+            <p class="lead" style="font-size:17px; line-height:1.42; margin-top:14px; max-width:none;">Модель оплаты сбалансирована: у заказчика предсказуемая инфраструктурная часть, у исполнителя — достаточная мотивация на результат с учетом штата, управления и операционной нагрузки.</p>
           </div>
         </div>
         <div class="footer"><span>Ключевые цифры</span><span>Слайд 9</span></div>
