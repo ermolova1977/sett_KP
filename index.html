@@ -1,0 +1,891 @@
+<html lang="ru">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Коммерческое предложение — ГК «СЕТТ»</title>
+  <style>
+    :root {
+      --bg: #050805;
+      --bg-soft: #0b110b;
+      --panel: rgba(10, 18, 10, 0.88);
+      --panel-2: rgba(15, 24, 15, 0.92);
+      --line: rgba(120, 255, 140, 0.18);
+      --text: #e8ffe9;
+      --muted: #9ab69d;
+      --neon: #78ff8c;
+      --neon-2: #35d46a;
+      --warn: #d4ff62;
+      --shadow: 0 0 0 1px rgba(120,255,140,.14), 0 0 30px rgba(53,212,106,.12);
+      --radius: 24px;
+      --radius-sm: 18px;
+      --max: 1280px;
+    }
+
+    * { box-sizing: border-box; }
+    html, body {
+      margin: 0;
+      padding: 0;
+      width: 100%;
+      height: 100%;
+      overflow: hidden;
+      background:
+        radial-gradient(circle at 20% 20%, rgba(120,255,140,.08), transparent 26%),
+        radial-gradient(circle at 80% 0%, rgba(120,255,140,.06), transparent 28%),
+        linear-gradient(180deg, #050805 0%, #071007 100%);
+      color: var(--text);
+      font-family: Inter, Arial, Helvetica, sans-serif;
+    }
+
+    body::before {
+      content: "";
+      position: fixed;
+      inset: 0;
+      background-image:
+        linear-gradient(rgba(120,255,140,.04) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(120,255,140,.04) 1px, transparent 1px);
+      background-size: 44px 44px;
+      pointer-events: none;
+      opacity: .25;
+    }
+
+    .deck {
+      position: relative;
+      width: 100%;
+      height: 100%;
+    }
+
+    .slide {
+      position: absolute;
+      inset: 0;
+      display: none;
+      padding: 56px 64px 88px;
+    }
+
+    .slide.active { display: block; }
+
+    .frame {
+      max-width: var(--max);
+      height: 100%;
+      margin: 0 auto;
+      display: grid;
+      grid-template-rows: auto 1fr auto;
+      gap: 22px;
+    }
+
+    .topbar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 18px;
+    }
+
+    .brand {
+      display: inline-flex;
+      align-items: center;
+      gap: 12px;
+      color: var(--neon);
+      font-weight: 700;
+      letter-spacing: .08em;
+      text-transform: uppercase;
+      font-size: 13px;
+    }
+
+    .brand-dot {
+      width: 11px;
+      height: 11px;
+      border-radius: 999px;
+      background: var(--neon);
+      box-shadow: 0 0 14px var(--neon);
+    }
+
+    .meta {
+      color: var(--muted);
+      font-size: 13px;
+    }
+
+    .content {
+      min-height: 0;
+      display: grid;
+      gap: 20px;
+    }
+
+    .hero {
+      grid-template-columns: 1.15fr .85fr;
+      align-items: stretch;
+    }
+
+    .two-col {
+      grid-template-columns: 1fr 1fr;
+    }
+
+    .three-col {
+      grid-template-columns: repeat(3, 1fr);
+    }
+
+    .panel {
+      background: linear-gradient(180deg, rgba(14,20,14,.84), rgba(7,12,7,.9));
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      box-shadow: var(--shadow);
+      padding: 28px;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .panel::after {
+      content: "";
+      position: absolute;
+      inset: auto -15% -55% auto;
+      width: 220px;
+      height: 220px;
+      border-radius: 50%;
+      background: radial-gradient(circle, rgba(120,255,140,.12), transparent 70%);
+      pointer-events: none;
+    }
+
+    .eyebrow {
+      color: var(--neon);
+      text-transform: uppercase;
+      letter-spacing: .12em;
+      font-size: 12px;
+      margin-bottom: 12px;
+      font-weight: 700;
+    }
+
+    h1, h2, h3, p { margin: 0; }
+
+    h1 {
+      font-size: clamp(40px, 5vw, 68px);
+      line-height: .95;
+      letter-spacing: -.04em;
+      max-width: 860px;
+    }
+
+    h2 {
+      font-size: clamp(28px, 3vw, 42px);
+      line-height: 1.04;
+      letter-spacing: -.03em;
+    }
+
+    h3 {
+      font-size: 18px;
+      color: var(--text);
+      margin-bottom: 12px;
+    }
+
+    .lead {
+      font-size: 19px;
+      line-height: 1.5;
+      color: #d8f1da;
+      max-width: 780px;
+      margin-top: 18px;
+    }
+
+    .note {
+      color: var(--muted);
+      font-size: 14px;
+      line-height: 1.5;
+    }
+
+    .stat-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 14px;
+      margin-top: 26px;
+    }
+
+    .stat {
+      background: rgba(120,255,140,.05);
+      border: 1px solid rgba(120,255,140,.12);
+      border-radius: 18px;
+      padding: 18px;
+    }
+
+    .num {
+      font-size: 34px;
+      font-weight: 800;
+      color: var(--neon);
+      letter-spacing: -.03em;
+      line-height: 1;
+      margin-bottom: 8px;
+    }
+
+    .label {
+      font-size: 13px;
+      color: var(--muted);
+      text-transform: uppercase;
+      letter-spacing: .08em;
+      line-height: 1.4;
+    }
+
+    ul.clean {
+      list-style: none;
+      padding: 0;
+      margin: 0;
+      display: grid;
+      gap: 12px;
+    }
+
+    ul.clean li {
+      padding-left: 18px;
+      position: relative;
+      color: #e6f5e8;
+      line-height: 1.45;
+      font-size: 17px;
+    }
+
+    ul.clean li::before {
+      content: "";
+      position: absolute;
+      left: 0;
+      top: 10px;
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: var(--neon);
+      box-shadow: 0 0 10px rgba(120,255,140,.9);
+    }
+
+    .cards {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 18px;
+    }
+
+    .card {
+      border-radius: 22px;
+      background: rgba(120,255,140,.04);
+      border: 1px solid rgba(120,255,140,.12);
+      padding: 20px;
+      min-height: 220px;
+    }
+
+    .card .kicker {
+      font-size: 12px;
+      color: var(--neon);
+      text-transform: uppercase;
+      letter-spacing: .1em;
+      margin-bottom: 14px;
+      font-weight: 700;
+    }
+
+    .card .big {
+      font-size: 24px;
+      line-height: 1.1;
+      font-weight: 800;
+      margin-bottom: 14px;
+    }
+
+    .small {
+      font-size: 15px;
+      line-height: 1.5;
+      color: #d6ead8;
+    }
+
+    .table {
+      display: grid;
+      grid-template-columns: 1.2fr .8fr .9fr .9fr;
+      border: 1px solid rgba(120,255,140,.14);
+      border-radius: 20px;
+      overflow: hidden;
+    }
+
+    .cell {
+      padding: 16px 18px;
+      border-right: 1px solid rgba(120,255,140,.12);
+      border-bottom: 1px solid rgba(120,255,140,.12);
+      background: rgba(120,255,140,.03);
+      line-height: 1.4;
+      font-size: 15px;
+    }
+
+    .cell.head {
+      background: rgba(120,255,140,.08);
+      color: var(--neon);
+      font-weight: 700;
+      text-transform: uppercase;
+      font-size: 12px;
+      letter-spacing: .08em;
+    }
+
+    .table > .cell:nth-child(4n) { border-right: none; }
+    .table > .cell:nth-last-child(-n+4) { border-bottom: none; }
+
+    .price {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 18px;
+    }
+
+    .price-card {
+      padding: 24px;
+      border-radius: 24px;
+      background: linear-gradient(180deg, rgba(10,17,10,.95), rgba(8,13,8,.95));
+      border: 1px solid rgba(120,255,140,.15);
+      box-shadow: var(--shadow);
+    }
+
+    .price-card.featured {
+      outline: 1px solid rgba(120,255,140,.35);
+      transform: translateY(-4px);
+    }
+
+    .price-title {
+      font-size: 13px;
+      color: var(--neon);
+      text-transform: uppercase;
+      letter-spacing: .1em;
+      margin-bottom: 12px;
+      font-weight: 700;
+    }
+
+    .price-sum {
+      font-size: 38px;
+      font-weight: 800;
+      letter-spacing: -.04em;
+      margin-bottom: 10px;
+    }
+
+    .footer {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      color: var(--muted);
+      font-size: 13px;
+    }
+
+    .nav {
+      position: fixed;
+      left: 50%;
+      bottom: 24px;
+      transform: translateX(-50%);
+      display: inline-flex;
+      align-items: center;
+      gap: 12px;
+      padding: 10px 14px;
+      border-radius: 999px;
+      background: rgba(6,10,6,.88);
+      border: 1px solid rgba(120,255,140,.14);
+      box-shadow: var(--shadow);
+      z-index: 30;
+      backdrop-filter: blur(10px);
+    }
+
+    .nav button {
+      border: none;
+      background: rgba(120,255,140,.08);
+      color: var(--text);
+      padding: 10px 14px;
+      border-radius: 999px;
+      cursor: pointer;
+      font-weight: 700;
+    }
+
+    .nav button:hover { background: rgba(120,255,140,.16); }
+
+    .progress {
+      min-width: 70px;
+      text-align: center;
+      color: var(--neon);
+      font-weight: 700;
+    }
+
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 10px 14px;
+      border-radius: 999px;
+      background: rgba(120,255,140,.08);
+      border: 1px solid rgba(120,255,140,.14);
+      color: var(--neon);
+      font-size: 13px;
+      font-weight: 700;
+    }
+
+    .stack { display: grid; gap: 16px; }
+
+    @media (max-width: 1100px) {
+      .slide { padding: 38px 28px 88px; overflow-y: auto; }
+      .hero, .two-col, .three-col, .cards, .price, .table { grid-template-columns: 1fr; }
+      .frame { height: auto; min-height: 100%; }
+      body { overflow: auto; }
+    }
+  </style>
+</head>
+<body>
+  <div class="deck" id="deck">
+
+    <section class="slide active">
+      <div class="frame">
+        <div class="topbar">
+          <div class="brand"><span class="brand-dot"></span> Коммерческое предложение</div>
+          <div class="meta">ГК «СЕТТ» · управление продажами на аутсорсе</div>
+        </div>
+        <div class="content hero">
+          <div class="panel">
+            <div class="eyebrow">Конкретное предложение</div>
+            <h1>Управление продажами на аутсорсе для группы компаний «СЕТТ»</h1>
+            <p class="lead">Предлагаем взять на себя функцию внешнего коммерческого блока: запустить, организовать и управлять продажами по проектам группы с едиными стандартами, KPI и ежедневной управленческой отчетностью.</p>
+            <div class="stat-grid">
+              <div class="stat"><div class="num">3</div><div class="label">проекта в действующем контуре группы</div></div>
+              <div class="stat"><div class="num">90</div><div class="label">дней пилота для настройки и замера эффективности</div></div>
+              <div class="stat"><div class="num">2</div><div class="label">проекта рекомендуем подключить на старте</div></div>
+              <div class="stat"><div class="num">1</div><div class="label">центр управления продажами по всем входящим обращениям</div></div>
+            </div>
+          </div>
+          <div class="stack">
+            <div class="panel">
+              <div class="eyebrow">Адресат</div>
+              <h2>Собственники и руководство ГК «СЕТТ»</h2>
+              <p class="lead" style="font-size:17px; max-width:none;">Формат презентации: дружеское, но конкретное предложение для перехода от обсуждений к запуску пилота.</p>
+            </div>
+            <div class="panel">
+              <div class="eyebrow">Результат</div>
+              <ul class="clean">
+                <li>Запуск системных продаж по подключенным объектам.</li>
+                <li>Прозрачная CRM-воронка и единая дисциплина обработки лидов.</li>
+                <li>Понятная модель оплаты: фикс + success fee.</li>
+              </ul>
+            </div>
+          </div>
+        </div>
+        <div class="footer"><span>Коммерческое предложение</span><span>Слайд 1</span></div>
+      </div>
+    </section>
+
+    <section class="slide">
+      <div class="frame">
+        <div class="topbar">
+          <div class="brand"><span class="brand-dot"></span> Позиция</div>
+          <div class="badge">Почему сейчас</div>
+        </div>
+        <div class="content two-col">
+          <div class="panel">
+            <div class="eyebrow">Что мы видим</div>
+            <h2>СЕТТ уже вырос до группы проектов. Продажи логично переводить в единую управляемую систему.</h2>
+            <p class="lead">У группы есть несколько проектов и единый брендовый контур. Следующий шаг — не локальный найм отдельных менеджеров, а построение централизованной функции продаж.</p>
+          </div>
+          <div class="panel">
+            <div class="eyebrow">Почему аутсорс-модель уместна</div>
+            <ul class="clean">
+              <li>Не нужно долго собирать и обучать внутреннюю команду с нуля.</li>
+              <li>Сразу появляется управленческая отчетность, контроль воронки и KPI.</li>
+              <li>Модель легко масштабируется на новые очереди и новые проекты группы.</li>
+              <li>Собственник получает единое окно управления продажами.</li>
+            </ul>
+          </div>
+        </div>
+        <div class="footer"><span>Логика предложения</span><span>Слайд 2</span></div>
+      </div>
+    </section>
+
+    <section class="slide">
+      <div class="frame">
+        <div class="topbar">
+          <div class="brand"><span class="brand-dot"></span> Цель</div>
+          <div class="meta">Что именно берем на себя</div>
+        </div>
+        <div class="content">
+          <div class="panel">
+            <div class="eyebrow">Цель сотрудничества</div>
+            <h2>Создать для ГК «СЕТТ» работающий внешний отдел продаж с функцией управления, а не только обработки звонков.</h2>
+          </div>
+          <div class="cards">
+            <div class="card">
+              <div class="kicker">Функция 01</div>
+              <div class="big">Запуск и ведение воронки</div>
+              <div class="small">Прием и обработка обращений, контроль лидов, статусов, показов, броней и сделок.</div>
+            </div>
+            <div class="card">
+              <div class="kicker">Функция 02</div>
+              <div class="big">Управление командой продаж</div>
+              <div class="small">РОП, скрипты, регламенты, дисциплина CRM, планерки, обучение и контроль конверсий.</div>
+            </div>
+            <div class="card">
+              <div class="kicker">Функция 03</div>
+              <div class="big">Отчетность для собственника</div>
+              <div class="small">Еженедельные и ежемесячные отчеты, аналитика причин потерь, предложения по цене, акциям и каналам.</div>
+            </div>
+          </div>
+        </div>
+        <div class="footer"><span>Контур услуг</span><span>Слайд 3</span></div>
+      </div>
+    </section>
+
+    <section class="slide">
+      <div class="frame">
+        <div class="topbar">
+          <div class="brand"><span class="brand-dot"></span> Состав работ</div>
+          <div class="meta">Что входит в операционный контур</div>
+        </div>
+        <div class="content two-col">
+          <div class="panel">
+            <div class="eyebrow">Входит в работу</div>
+            <ul class="clean">
+              <li>Прием и обработка всех входящих обращений.</li>
+              <li>Исходящая работа по необработанным и остывшим лидам.</li>
+              <li>Консультации по объектам, квалификация клиентов.</li>
+              <li>Организация и проведение показов.</li>
+              <li>Доведение клиента до брони и сделки.</li>
+              <li>Совместная работа по ипотечным кейсам.</li>
+            </ul>
+          </div>
+          <div class="panel">
+            <div class="eyebrow">Управленческий блок</div>
+            <ul class="clean">
+              <li>Настройка или дисциплина работы в CRM.</li>
+              <li>Скрипты, регламенты, стандарты коммуникации.</li>
+              <li>Контроль сроков реакции и качества обработки лидов.</li>
+              <li>Еженедельная аналитика по воронке и отказам.</li>
+              <li>Рекомендации по офферам, акциям и упаковке продукта.</li>
+              <li>Участие в планерках с руководством.</li>
+            </ul>
+          </div>
+        </div>
+        <div class="footer"><span>Содержание услуги</span><span>Слайд 4</span></div>
+      </div>
+    </section>
+
+    <section class="slide">
+      <div class="frame">
+        <div class="topbar">
+          <div class="brand"><span class="brand-dot"></span> Рекомендуемый старт</div>
+          <div class="badge">Пилот 90 дней</div>
+        </div>
+        <div class="content">
+          <div class="panel">
+            <div class="eyebrow">Модель запуска</div>
+            <h2>Предлагаем стартовать с 2 объектов и сразу заложить масштабирование на всю группу.</h2>
+            <p class="lead">Оптимальный сценарий старта — взять флагманский объект и второй проект для сравнения конверсий, спроса и управленческой модели в разных локациях.</p>
+          </div>
+          <div class="cards">
+            <div class="card">
+              <div class="kicker">Объект 01</div>
+              <div class="big">«ПЯТЬ ВЕРШИН»</div>
+              <div class="small">Флагманский проект. На нем целесообразно строить основной контур продаж и отчетности.</div>
+            </div>
+            <div class="card">
+              <div class="kicker">Объект 02</div>
+              <div class="big">«ТРИО» или «ДУО»</div>
+              <div class="small">Второй проект нужен для тестирования модели в другой локации и дальнейшего тиражирования.</div>
+            </div>
+            <div class="card">
+              <div class="kicker">После пилота</div>
+              <div class="big">Масштабирование</div>
+              <div class="small">Подключение всей группы в единый коммерческий контур с общими стандартами управления.</div>
+            </div>
+          </div>
+        </div>
+        <div class="footer"><span>Пилотный запуск</span><span>Слайд 5</span></div>
+      </div>
+    </section>
+
+    <section class="slide">
+      <div class="frame">
+        <div class="topbar">
+          <div class="brand"><span class="brand-dot"></span> Этапы</div>
+          <div class="meta">Как будет организован старт</div>
+        </div>
+        <div class="content three-col">
+          <div class="panel">
+            <div class="eyebrow">Этап 1</div>
+            <h3>Старт и настройка</h3>
+            <div class="num" style="font-size:28px; margin:8px 0 14px;">10 рабочих дней</div>
+            <ul class="clean">
+              <li>Аудит текущей ситуации.</li>
+              <li>Сбор прайсов, остатков и условий сделки.</li>
+              <li>Настройка воронки и отчетности.</li>
+              <li>Подготовка скриптов и регламентов.</li>
+            </ul>
+          </div>
+          <div class="panel">
+            <div class="eyebrow">Этап 2</div>
+            <h3>Пилотное управление</h3>
+            <div class="num" style="font-size:28px; margin:8px 0 14px;">3 месяца</div>
+            <ul class="clean">
+              <li>Работа по 2 объектам.</li>
+              <li>Ежедневный контроль лидов и показов.</li>
+              <li>Еженедельная аналитика и корректировки.</li>
+              <li>Контроль KPI и причин потерь.</li>
+            </ul>
+          </div>
+          <div class="panel">
+            <div class="eyebrow">Этап 3</div>
+            <h3>Масштабирование</h3>
+            <div class="num" style="font-size:28px; margin:8px 0 14px;">После подтверждения модели</div>
+            <ul class="clean">
+              <li>Подключение всех объектов группы.</li>
+              <li>Унификация стандартов продаж.</li>
+              <li>Единая отчетность для руководства.</li>
+              <li>Тиражирование успешной модели.</li>
+            </ul>
+          </div>
+        </div>
+        <div class="footer"><span>Дорожная карта</span><span>Слайд 6</span></div>
+      </div>
+    </section>
+
+    <section class="slide">
+      <div class="frame">
+        <div class="topbar">
+          <div class="brand"><span class="brand-dot"></span> Команда</div>
+          <div class="meta">Кто будет работать со стороны исполнителя</div>
+        </div>
+        <div class="content two-col">
+          <div class="panel">
+            <div class="eyebrow">Команда пилота</div>
+            <ul class="clean">
+              <li>Руководитель проекта / внешний коммерческий директор.</li>
+              <li>РОП.</li>
+              <li>2 менеджера по продажам.</li>
+              <li>Лид-менеджер / координатор воронки.</li>
+              <li>Аналитик по отчетности и контролю CRM.</li>
+            </ul>
+          </div>
+          <div class="panel">
+            <div class="eyebrow">Принцип работы</div>
+            <ul class="clean">
+              <li>Единая точка управления продажами.</li>
+              <li>Быстрое масштабирование команды при росте объема лидов.</li>
+              <li>Замена ручного управления на регулярный процесс.</li>
+              <li>Постоянный контакт с представителем заказчика.</li>
+            </ul>
+          </div>
+        </div>
+        <div class="footer"><span>Ресурсное обеспечение</span><span>Слайд 7</span></div>
+      </div>
+    </section>
+
+    <section class="slide">
+      <div class="frame">
+        <div class="topbar">
+          <div class="brand"><span class="brand-dot"></span> KPI</div>
+          <div class="badge">Первые 90 дней</div>
+        </div>
+        <div class="content">
+          <div class="panel">
+            <div class="eyebrow">Базовые показатели пилота</div>
+            <div class="table">
+              <div class="cell head">Показатель</div>
+              <div class="cell head">Целевое значение</div>
+              <div class="cell head">Период контроля</div>
+              <div class="cell head">Комментарий</div>
+
+              <div class="cell">Первичный контакт по входящему лиду</div>
+              <div class="cell">до 5 минут</div>
+              <div class="cell">ежедневно</div>
+              <div class="cell">в рабочее время</div>
+
+              <div class="cell">Доля обработанных лидов</div>
+              <div class="cell">не менее 95%</div>
+              <div class="cell">еженедельно</div>
+              <div class="cell">без потери обращений</div>
+
+              <div class="cell">Контактируемость</div>
+              <div class="cell">не менее 85%</div>
+              <div class="cell">еженедельно</div>
+              <div class="cell">по квалифицированной базе</div>
+
+              <div class="cell">Запись на показ от квалифицированных лидов</div>
+              <div class="cell">не менее 30%</div>
+              <div class="cell">ежемесячно</div>
+              <div class="cell">стартовый ориентир</div>
+
+              <div class="cell">Конверсия «показ → бронь»</div>
+              <div class="cell">не менее 10%</div>
+              <div class="cell">ежемесячно</div>
+              <div class="cell">уточняется по факту пилота</div>
+            </div>
+          </div>
+        </div>
+        <div class="footer"><span>Метрики результата</span><span>Слайд 8</span></div>
+      </div>
+    </section>
+
+    <section class="slide">
+      <div class="frame">
+        <div class="topbar">
+          <div class="brand"><span class="brand-dot"></span> Стоимость</div>
+          <div class="meta">Конкретные коммерческие условия</div>
+        </div>
+        <div class="content">
+          <div class="price">
+            <div class="price-card">
+              <div class="price-title">Этап запуска</div>
+              <div class="price-sum">300 000 ₽</div>
+              <ul class="clean">
+                <li>Аудит и стартовая диагностика.</li>
+                <li>Настройка процессов, скриптов и отчетности.</li>
+                <li>Подготовка плана запуска на 90 дней.</li>
+              </ul>
+            </div>
+            <div class="price-card featured">
+              <div class="price-title">Управление продажами</div>
+              <div class="price-sum">850 000 ₽ / мес</div>
+              <ul class="clean">
+                <li>Пилот по 2 объектам.</li>
+                <li>Внешний коммерческий блок и РОП.</li>
+                <li>Ежедневный контроль воронки и еженедельная аналитика.</li>
+              </ul>
+            </div>
+            <div class="price-card">
+              <div class="price-title">Success fee</div>
+              <div class="price-sum">1,5%</div>
+              <ul class="clean">
+                <li>От суммы заключенных и оплаченных сделок.</li>
+                <li>Ставка отражает реальный объем команды, управление и операционные затраты.</li>
+                <li>Только по подключенным объектам.</li>
+                <li>За отчетный месяц.</li>
+              </ul>
+            </div>
+          </div>
+          <div class="panel" style="margin-top:18px;">
+            <div class="eyebrow">Рекомендуемый сценарий</div>
+            <h2>Пилот на 2 объектах, срок пилота 3 месяца, договор 6 месяцев.</h2>
+            <p class="lead">Модель оплаты сбалансирована: у заказчика предсказуемая инфраструктурная часть, у исполнителя — достаточная мотивация на результат с учетом штата, управления и операционной нагрузки.</p>
+          </div>
+        </div>
+        <div class="footer"><span>Ключевые цифры</span><span>Слайд 9</span></div>
+      </div>
+    </section>
+
+    <section class="slide">
+      <div class="frame">
+        <div class="topbar">
+          <div class="brand"><span class="brand-dot"></span> Масштабирование</div>
+          <div class="meta">Тарифы после пилота</div>
+        </div>
+        <div class="content">
+          <div class="panel">
+            <div class="eyebrow">Варианты подключения и вознаграждения</div>
+            <div class="table">
+              <div class="cell head">Формат</div>
+              <div class="cell head">Запуск</div>
+              <div class="cell head">Ежемесячное управление</div>
+              <div class="cell head">Success fee</div>
+
+              <div class="cell">1 объект</div>
+              <div class="cell">250 000 ₽</div>
+              <div class="cell">500 000 ₽ / мес</div>
+              <div class="cell">2,0%</div>
+
+              <div class="cell">2 объекта</div>
+              <div class="cell">300 000 ₽</div>
+              <div class="cell">850 000 ₽ / мес</div>
+              <div class="cell">1,5%</div>
+
+              <div class="cell">Вся группа до 3 активных проектов</div>
+              <div class="cell">400 000 ₽</div>
+              <div class="cell">1 100 000 ₽ / мес</div>
+              <div class="cell">Дифференцированная ставка по выполнению плана заключенных договоров:<br>до 80% плана — 1,2%<br>80–100% плана — 1,5%<br>свыше 100% плана — 1,8%</div>
+            </div>
+          </div>
+        </div>
+        <div class="footer"><span>Постпилотная модель</span><span>Слайд 10</span></div>
+      </div>
+    </section>
+
+    <section class="slide">
+      <div class="frame">
+        <div class="topbar">
+          <div class="brand"><span class="brand-dot"></span> Условия</div>
+          <div class="meta">Что необходимо со стороны заказчика</div>
+        </div>
+        <div class="content two-col">
+          <div class="panel">
+            <div class="eyebrow">Со стороны СЕТТ</div>
+            <ul class="clean">
+              <li>Актуальные прайсы, шахматки, остатки, условия бронирования.</li>
+              <li>Один ответственный представитель со стороны заказчика.</li>
+              <li>Доступ к CRM либо согласование CRM-контура.</li>
+              <li>Комплект юридических документов для сделок.</li>
+              <li>Согласованный регламент скидок, акций и спецусловий.</li>
+            </ul>
+          </div>
+          <div class="panel">
+            <div class="eyebrow">Ключевое условие</div>
+            <h2>Эксклюзивное управление входящими обращениями по подключенным объектам на период пилота.</h2>
+            <p class="lead" style="font-size:17px; max-width:none;">Только при едином центре управления можно объективно отвечать за конверсию, скорость реакции и результат.</p>
+          </div>
+        </div>
+        <div class="footer"><span>Организационные условия</span><span>Слайд 11</span></div>
+      </div>
+    </section>
+
+    <section class="slide">
+      <div class="frame">
+        <div class="topbar">
+          <div class="brand"><span class="brand-dot"></span> Финал</div>
+          <div class="badge">Рекомендуем к согласованию</div>
+        </div>
+        <div class="content hero">
+          <div class="panel">
+            <div class="eyebrow">Итоговое предложение</div>
+            <h2>Предлагаем утвердить пилотный запуск аутсорс-отдела продаж по 2 объектам группы «СЕТТ».</h2>
+            <div class="stat-grid" style="margin-top:22px;">
+              <div class="stat"><div class="num">300 000 ₽</div><div class="label">разовый запуск</div></div>
+              <div class="stat"><div class="num">850 000 ₽ / мес</div><div class="label">управление продажами</div></div>
+              <div class="stat"><div class="num">1,5%</div><div class="label">success fee</div></div>
+              <div class="stat"><div class="num">3 месяца</div><div class="label">пилотный период</div></div>
+            </div>
+          </div>
+          <div class="stack">
+            <div class="panel">
+              <div class="eyebrow">Что получит СЕТТ</div>
+              <ul class="clean">
+                <li>Готовую управляемую систему продаж.</li>
+                <li>Прозрачную отчетность для руководства.</li>
+                <li>Возможность быстро масштабироваться на всю группу.</li>
+              </ul>
+            </div>
+            <div class="panel">
+              <div class="eyebrow">Следующий шаг</div>
+              <h3>Согласовать пилот, определить 2 стартовых объекта и назначить рабочую встречу по запуску.</h3>
+              
+            </div>
+          </div>
+        </div>
+        <div class="footer"><span>Готово к обсуждению</span><span>Слайд 12</span></div>
+      </div>
+    </section>
+  </div>
+
+  <div class="nav">
+    <button id="prevBtn">← Назад</button>
+    <div class="progress" id="progress">1 / 12</div>
+    <button id="nextBtn">Вперед →</button>
+  </div>
+
+  <script>
+    const slides = Array.from(document.querySelectorAll('.slide'));
+    const progress = document.getElementById('progress');
+    const prevBtn = document.getElementById('prevBtn');
+    const nextBtn = document.getElementById('nextBtn');
+    let index = 0;
+
+    function render() {
+      slides.forEach((slide, i) => slide.classList.toggle('active', i === index));
+      progress.textContent = `${index + 1} / ${slides.length}`;
+      prevBtn.disabled = index === 0;
+      nextBtn.disabled = index === slides.length - 1;
+      prevBtn.style.opacity = index === 0 ? '.45' : '1';
+      nextBtn.style.opacity = index === slides.length - 1 ? '.45' : '1';
+    }
+
+    function next() { if (index < slides.length - 1) { index += 1; render(); } }
+    function prev() { if (index > 0) { index -= 1; render(); } }
+
+    prevBtn.addEventListener('click', prev);
+    nextBtn.addEventListener('click', next);
+
+    window.addEventListener('keydown', (e) => {
+      if (e.key === 'ArrowRight' || e.key === 'PageDown' || e.key === ' ') next();
+      if (e.key === 'ArrowLeft' || e.key === 'PageUp') prev();
+    });
+
+    render();
+  </script>
+</body>
+</html>
